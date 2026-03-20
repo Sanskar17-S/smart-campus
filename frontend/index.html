@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusAI — Your Intelligent Campus Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="grain"></div>
+ 
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">
+      <div class="logo-mark">
+        <span class="logo-dot"></span><span class="logo-dot mid"></span><span class="logo-dot sm"></span>
+      </div>
+      <span class="logo-text">Campus<em>AI</em></span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-tab="chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span>AI Chat</span>
+        <span class="nav-badge">AI</span>
+      </button>
+      <button class="nav-item" data-tab="events">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Events</span>
+      </button>
+      <button class="nav-item" data-tab="deadlines">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        <span>Deadlines</span>
+        <span class="nav-count" id="nav-dl-count" style="display:none"></span>
+      </button>
+      <button class="nav-item" data-tab="grades">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        <span>Grades</span>
+      </button>
+      <button class="nav-item" data-tab="attendance">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16,11 18,13 22,9"/></svg>
+        <span>Attendance</span>
+      </button>
+      <button class="nav-item" data-tab="planner">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+        <span>Study Planner</span>
+      </button>
+      <button class="nav-item" data-tab="wellness">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span>Wellness</span>
+      </button>
+      <button class="nav-item" data-tab="docassist">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        <span>Doc Assistant</span>
+        <span class="nav-badge">AI</span>
+      </button>
+      <button class="nav-item" data-tab="navigate">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3,11 22,2 13,21 11,13 3,11"/></svg>
+        <span>Navigate</span>
+      </button>
+    </nav>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="profile-card">
+      <div class="profile-avatar">JS</div>
+      <div class="profile-info">
+        <div class="profile-name">John Student</div>
+        <div class="profile-course">CS · Year 2</div>
+      </div>
+      <div class="profile-dot"></div>
+    </div>
+  </div>
+</aside>
+ 
+<main class="main">
+ 
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="tab active">
+    <header class="page-head">
+      <div><p class="eyebrow">Welcome back</p><h1 class="page-title">Good morning, John</h1></div>
+      <div class="head-date" id="head-date"></div>
+    </header>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon" style="background:#c8f0d8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a5c32" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><span class="stat-num" id="m-events">0</span><span class="stat-label">Events</span></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#d4d0fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3730a3" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div><div><span class="stat-num" id="m-deadlines">0</span><span class="stat-label">Deadlines</span></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fde8c8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></div><div><span class="stat-num" id="m-gpa">—</span><span class="stat-label">Avg Grade</span></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#fcd4e0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9f1239" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16,11 18,13 22,9"/></svg></div><div><span class="stat-num" id="m-attend">—</span><span class="stat-label">Attendance</span></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#e0f2fe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div><span class="stat-num" id="m-mood">—</span><span class="stat-label">Mood</span></div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="glass-card span2">
+        <div class="card-head"><h2 class="card-title">AI recommendations</h2><span class="pill pill-ai">✦ Personalised</span></div>
+        <div id="recs-list"><div class="empty-msg">Log events and grades to get personalised recommendations</div></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Upcoming deadlines</h2><button class="text-link" onclick="switchTab('deadlines')">View all →</button></div>
+        <div id="dash-deadlines"><div class="empty-msg">No deadlines yet</div></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Grade overview</h2><button class="text-link" onclick="switchTab('grades')">View all →</button></div>
+        <div id="dash-grades"><div class="empty-msg">No grades logged yet</div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- AI CHAT -->
+  <section id="tab-chat" class="tab">
+    <header class="page-head">
+      <div><p class="eyebrow">Personalised assistant</p><h1 class="page-title">AI Chat</h1></div>
+      <div class="online-pill"><span class="pulse-dot"></span>Online</div>
+    </header>
+    <div class="chat-shell">
+     <div class="key-bar">
+  <span class="key-label">OpenAI Key</span>
+  <input class="key-input" type="password" id="api-key" placeholder="sk-proj-..."/>
+  <button class="key-btn" onclick="saveKey()">Save</button>
+  <span class="key-ok" id="key-ok">✓ Saved</span>
+  <span class="key-hint">Free key → <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></span>
+</div>
+      <div class="profile-strip">
+        <span class="p-tag" id="pt-events">0 events</span>
+        <span class="p-tag" id="pt-clubs">0 clubs</span>
+        <span class="p-tag" id="pt-deadlines">0 deadlines</span>
+        <span class="p-tag" id="pt-grades">0 grades</span>
+      </div>
+      <div class="chat-chips">
+        <button class="chip" onclick="quickSend('What events suit my interests?')">Events for me</button>
+        <button class="chip" onclick="quickSend('What deadlines are coming up?')">My deadlines</button>
+        <button class="chip" onclick="quickSend('How are my grades looking?')">Grade check</button>
+        <button class="chip" onclick="quickSend('Which subjects need more attendance?')">Attendance alert</button>
+        <button class="chip" onclick="quickSend('Create a study plan for my deadlines')">Study plan</button>
+        <button class="chip" onclick="quickSend('How am I feeling today based on my wellness log?')">My wellness</button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="msg-row bot">
+          <div class="msg-av bot-av">✦</div>
+          <div><div class="msg-bub bot-bub">Hi! I'm your Campus AI. Enter your OpenAI key above, then ask me anything — I know your grades, attendance, events, deadlines and wellness all in one place.</div></div>
+        </div>
+      </div>
+      <div class="chat-foot">
+        <textarea class="chat-in" id="chat-in" placeholder="Ask about your campus life..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+          oninput="autoResize(this)"></textarea>
+        <button class="chat-send" id="send-btn" onclick="sendChat()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>
+        </button>
+      </div>
+      <div class="chat-meta">
+        <span id="chat-hint">Press Enter to send · Shift+Enter for new line</span>
+        <button class="clear-btn" onclick="clearChat()">Clear chat</button>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- EVENTS -->
+  <section id="tab-events" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Build your profile</p><h1 class="page-title">My Events</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Log an event</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Event name</label><input type="text" id="ev-name" placeholder="e.g. Tech Fest 2025"/></div>
+          <div class="field-row">
+            <div class="field"><label>Category</label><select id="ev-cat"><option>Tech</option><option>Cultural</option><option>Sports</option><option>Academic</option><option>Social</option><option>Workshop</option><option>Arts</option><option>Music</option></select></div>
+            <div class="field"><label>Date</label><input type="date" id="ev-date"/></div>
+          </div>
+          <div class="field"><label>Club / organisation</label><input type="text" id="ev-club" placeholder="e.g. Coding Club"/></div>
+          <div class="field"><label>Notes</label><input type="text" id="ev-notes" placeholder="Anything to remember..."/></div>
+          <button class="btn-primary" onclick="addEvent()">+ Add event</button>
+        </div>
+      </div>
+      <div>
+        <div class="glass-card" style="margin-bottom:16px">
+          <div class="card-head"><h2 class="card-title">Detected interests</h2></div>
+          <div id="interests-list" class="tags-wrap"><div class="empty-msg">Log events to auto-detect interests</div></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><h2 class="card-title">Event history</h2></div>
+          <div id="events-list"><div class="empty-msg">No events logged yet</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- DEADLINES -->
+  <section id="tab-deadlines" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Stay on track</p><h1 class="page-title">Deadlines</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Add a deadline</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Title</label><input type="text" id="dl-title" placeholder="e.g. Assignment 3"/></div>
+          <div class="field-row">
+            <div class="field"><label>Course</label><input type="text" id="dl-course" placeholder="e.g. CS301"/></div>
+            <div class="field"><label>Due date</label><input type="date" id="dl-date"/></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Priority</label><select id="dl-priority"><option>High</option><option>Medium</option><option>Low</option></select></div>
+            <div class="field"><label>Type</label><select id="dl-type"><option>Assignment</option><option>Exam</option><option>Project</option><option>Quiz</option><option>Presentation</option></select></div>
+          </div>
+          <button class="btn-primary" onclick="addDeadline()">+ Add deadline</button>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Your deadlines</h2></div>
+        <div id="deadlines-list"><div class="empty-msg">No deadlines added yet</div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- GRADES -->
+  <section id="tab-grades" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Academic performance</p><h1 class="page-title">Grade Tracker</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Log a grade</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Subject</label><input type="text" id="gr-subject" placeholder="e.g. Data Structures"/></div>
+          <div class="field"><label>Course code</label><input type="text" id="gr-code" placeholder="e.g. CS301"/></div>
+          <div class="field-row">
+            <div class="field"><label>Marks obtained</label><input type="number" id="gr-marks" placeholder="e.g. 78" min="0" max="100"/></div>
+            <div class="field"><label>Total marks</label><input type="number" id="gr-total" placeholder="e.g. 100" min="1"/></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Exam type</label><select id="gr-type"><option>Mid-term</option><option>Final</option><option>Assignment</option><option>Quiz</option><option>Project</option></select></div>
+            <div class="field"><label>Date</label><input type="date" id="gr-date"/></div>
+          </div>
+          <button class="btn-primary" onclick="addGrade()">+ Add grade</button>
+        </div>
+      </div>
+      <div>
+        <div class="stats-row" style="margin-bottom:16px">
+          <div class="stat-card"><div><span class="stat-num" id="g-avg">—</span><span class="stat-label">Average %</span></div></div>
+          <div class="stat-card"><div><span class="stat-num" id="g-best">—</span><span class="stat-label">Best subject</span></div></div>
+          <div class="stat-card"><div><span class="stat-num" id="g-weak">—</span><span class="stat-label">Needs work</span></div></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><h2 class="card-title">Grade history</h2></div>
+          <div id="grades-list"><div class="empty-msg">No grades logged yet</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ATTENDANCE -->
+  <section id="tab-attendance" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Never fall short</p><h1 class="page-title">Attendance Tracker</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Mark attendance</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Subject</label><input type="text" id="att-subject" placeholder="e.g. Data Structures"/></div>
+          <div class="field"><label>Course code</label><input type="text" id="att-code" placeholder="e.g. CS301"/></div>
+          <div class="field-row">
+            <div class="field"><label>Date</label><input type="date" id="att-date"/></div>
+            <div class="field"><label>Status</label><select id="att-status"><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option></select></div>
+          </div>
+          <button class="btn-primary" onclick="addAttendance()">+ Mark attendance</button>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Attendance by subject</h2></div>
+        <div id="attendance-list"><div class="empty-msg">No attendance records yet</div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- STUDY PLANNER -->
+  <section id="tab-planner" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Work smarter</p><h1 class="page-title">Study Planner</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Add study session</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Subject</label><input type="text" id="pl-subject" placeholder="e.g. Data Structures"/></div>
+          <div class="field-row">
+            <div class="field"><label>Date</label><input type="date" id="pl-date"/></div>
+            <div class="field"><label>Duration (hrs)</label><input type="number" id="pl-hours" placeholder="e.g. 2" min="0.5" max="12" step="0.5"/></div>
+          </div>
+          <div class="field"><label>Goal / topic</label><input type="text" id="pl-goal" placeholder="e.g. Complete chapter 3 exercises"/></div>
+          <div class="field"><label>Status</label><select id="pl-status"><option value="planned">Planned</option><option value="done">Completed</option><option value="missed">Missed</option></select></div>
+          <button class="btn-primary" onclick="addStudySession()">+ Add session</button>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <div class="card-head" style="margin-bottom:10px"><h2 class="card-title">AI study plan</h2><span class="pill pill-ai">✦ AI</span></div>
+          <p style="font-size:13px;color:var(--ink2);margin-bottom:10px">Generate a smart study schedule based on your deadlines and weak subjects.</p>
+          <button class="btn-secondary" onclick="generateStudyPlan()">✦ Generate AI plan</button>
+          <div id="ai-plan" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Study sessions</h2></div>
+        <div id="planner-list"><div class="empty-msg">No sessions planned yet</div></div>
+        <div id="planner-stats" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:none">
+          <div class="stats-row">
+            <div class="stat-card"><div><span class="stat-num" id="pl-total-hrs">0</span><span class="stat-label">Hours planned</span></div></div>
+            <div class="stat-card"><div><span class="stat-num" id="pl-done-hrs">0</span><span class="stat-label">Hours completed</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- WELLNESS -->
+  <section id="tab-wellness" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Take care of yourself</p><h1 class="page-title">Wellness Tracker</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Daily check-in</h2></div>
+        <div class="form-stack">
+          <div class="field"><label>Date</label><input type="date" id="wl-date"/></div>
+          <div class="field">
+            <label>Mood today</label>
+            <div class="mood-selector" id="mood-selector">
+              <button class="mood-btn" data-mood="5" onclick="selectMood(5)">😄 Great</button>
+              <button class="mood-btn" data-mood="4" onclick="selectMood(4)">🙂 Good</button>
+              <button class="mood-btn" data-mood="3" onclick="selectMood(3)">😐 Okay</button>
+              <button class="mood-btn" data-mood="2" onclick="selectMood(2)">😔 Low</button>
+              <button class="mood-btn" data-mood="1" onclick="selectMood(1)">😞 Bad</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Sleep (hours)</label><input type="number" id="wl-sleep" placeholder="e.g. 7" min="0" max="24" step="0.5"/></div>
+            <div class="field"><label>Stress level (1-10)</label><input type="number" id="wl-stress" placeholder="e.g. 5" min="1" max="10"/></div>
+          </div>
+          <div class="field"><label>Notes</label><input type="text" id="wl-notes" placeholder="How are you feeling? Any concerns?"/></div>
+          <button class="btn-primary" onclick="addWellness()">+ Log check-in</button>
+        </div>
+      </div>
+      <div>
+        <div class="stats-row" style="margin-bottom:16px">
+          <div class="stat-card"><div><span class="stat-num" id="wl-avg-mood">—</span><span class="stat-label">Avg mood</span></div></div>
+          <div class="stat-card"><div><span class="stat-num" id="wl-avg-sleep">—</span><span class="stat-label">Avg sleep</span></div></div>
+          <div class="stat-card"><div><span class="stat-num" id="wl-avg-stress">—</span><span class="stat-label">Avg stress</span></div></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><h2 class="card-title">Wellness log</h2></div>
+          <div id="wellness-list"><div class="empty-msg">No check-ins yet. Log your first one!</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- DOC ASSISTANT -->
+  <section id="tab-docassist" class="tab">
+    <header class="page-head"><div><p class="eyebrow">AI-powered learning</p><h1 class="page-title">Document Assistant</h1></div></header>
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">Analyse your notes</h2><span class="pill pill-ai">✦ AI</span></div>
+        <div class="form-stack">
+          <div class="field"><label>Paste your notes / text</label><textarea id="doc-text" rows="8" placeholder="Paste lecture notes, textbook content, or any study material here..." style="resize:vertical;min-height:160px"></textarea></div>
+          <div class="field"><label>What do you want?</label>
+            <select id="doc-action">
+              <option value="summarise">Summarise key points</option>
+              <option value="quiz">Generate quiz questions</option>
+              <option value="explain">Explain in simple terms</option>
+              <option value="mindmap">Create a mind map outline</option>
+              <option value="flashcards">Generate flashcards</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="analyseDoc()" id="doc-btn">✦ Analyse with AI</button>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="card-head"><h2 class="card-title">AI output</h2></div>
+        <div id="doc-output"><div class="empty-msg">Paste your notes and click Analyse to get started</div></div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- NAVIGATE -->
+  <section id="tab-navigate" class="tab">
+    <header class="page-head"><div><p class="eyebrow">Find your way</p><h1 class="page-title">Campus Map</h1></div></header>
+    <div class="search-bar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="nav-search" placeholder="Search locations, services, tags..." oninput="filterLocs(this.value)"/>
+    </div>
+    <div class="locs-grid" id="locs-grid"></div>
+    <div id="loc-detail"></div>
+  </section>
+ 
+</main>
+<script src="app.js"></script>
+</body>
+</html>
